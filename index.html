@@ -1,0 +1,93 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donut Doom: The Gluttony Protocol</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Permanent+Marker&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background-color: #000;
+            overflow: hidden;
+            font-family: 'Press Start 2P', cursive;
+        }
+        .retro-text {
+            text-shadow: 2px 2px #ff00ff, -2px -2px #00ffff;
+        }
+        .glitch-animation {
+            animation: glitch 1s infinite linear alternate-reverse;
+        }
+        @keyframes glitch {
+            0% { transform: translate(0) }
+            20% { transform: translate(-2px, 2px) }
+            40% { transform: translate(-2px, -2px) }
+            60% { transform: translate(2px, 2px) }
+            80% { transform: translate(2px, -2px) }
+            100% { transform: translate(0) }
+        }
+        .shake {
+            animation: shake 0.5s cubic-bezier(.36,.07,.19,.97) both;
+        }
+        @keyframes shake {
+            10%, 90% { transform: translate3d(-1px, 0, 0); }
+            20%, 80% { transform: translate3d(2px, 0, 0); }
+            30%, 50%, 70% { transform: translate3d(-4px, 0, 0); }
+            40%, 60% { transform: translate3d(4px, 0, 0); }
+        }
+
+        /* Gravity Easter Egg Styles - Pile Up Logic */
+        .gravity-mode main > *, 
+        .gravity-mode aside, 
+        .gravity-mode header {
+            pointer-events: none !important;
+            /* Default fall to a pile at the bottom */
+            transform: translateY(var(--fall, 80vh)) rotate(var(--rot, 10deg)) !important;
+            transition: transform 1.2s cubic-bezier(0.47, 0, 0.745, 0.715) !important;
+            filter: blur(0.5px) brightness(0.7);
+        }
+
+        /* Stack individual sections to create a heap */
+        .gravity-mode header { 
+            transition-delay: 0.05s !important; 
+            --fall: 88vh; 
+            --rot: -8deg; 
+        }
+        .gravity-mode aside { 
+            transition-delay: 0.25s !important; 
+            --fall: 75vh; 
+            --rot: 15deg; 
+        }
+        .gravity-mode main > div:not(footer) { 
+            transition-delay: 0.15s !important; 
+            --fall: 40vh; /* Character falls into the pile */
+            --rot: 25deg; 
+        }
+        .gravity-mode main > footer { 
+            transition-delay: 0s !important; 
+            --fall: 15vh; /* Footer hits bottom first as it's already low */
+            --rot: -5deg; 
+        }
+
+        /* Smooth return to normalcy */
+        main > *, aside, header {
+            transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275), filter 0.3s ease;
+        }
+    </style>
+<script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@^19.2.4",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.4/",
+    "react/": "https://esm.sh/react@^19.2.4/"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+<body>
+    <div id="root"></div>
+<script type="module" src="/index.tsx"></script>
+</body>
+</html>
